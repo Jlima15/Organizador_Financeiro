@@ -12,7 +12,7 @@ int main(){
     printf("2-Adicionar despesa fixa \n");
     printf("3-Adicionar despesa variável \n");
     printf("4-Adicionar investimento \n");
-    printf("5-Exibir relatório \n");
+    printf("5-Exibir relatorio \n");
     printf("6-Sair \n");
     scanf(" %i", &Opcao);
     
@@ -31,7 +31,7 @@ int main(){
             for(int i = 0; i < QtdFixo; i++){   
                 printf("Digite o valor da despesa fixa %d: ", i + 1);
                 scanf("%f", &ValFixo);
-                printf("Digite a descrição da despesa fixa %d: ", i + 1);
+                printf("Descreva a despesa fixa %d: ", i + 1);
                 scanf(" ");          // consome o '\n' que ficou no teclado
                 fgets(DestFixo, 20, stdin);
                 DestFixo[strcspn(DestFixo, "\n")] = '\0';
@@ -41,18 +41,18 @@ int main(){
             break;
 
         case 3:
-            printf("Digite a quantidade de despesas variáveis: ");
+            printf("Digite a quantidade de despesas variaveis: ");
             scanf("%d", &QtdVar);           
             for(int i = 0; i < QtdVar; i++){
                 printf("Digite o valor da despesa variável %d: ", i + 1);
                 scanf("%f", &ValVar);
-                printf("Digite a descrição da despesa variável %d: ", i + 1);
+                printf("Descreva a despesa variavel %d: ", i + 1);
                 scanf(" ");
                 fgets(DestVar, 20, stdin);
                 DestVar[strcspn(DestVar, "\n")] = '\0';
                 TotalVar += ValVar;
             }
-            printf("Despesas variáveis adicionadas com sucesso!\n");
+            printf("Despesas variaveis adicionadas com sucesso!\n");
             break;
 
         case 4:
@@ -61,7 +61,7 @@ int main(){
             for(int i = 0; i < QtdInvest; i++){
                 printf("Digite o valor do investimento %d: ", i + 1);
                 scanf("%f", &AdcInvest);
-                printf("Digite a descrição do investimento %d: ", i + 1);
+                printf("Descreva o investimento %d: ", i + 1);
                 scanf(" ");
                 fgets(DestInvest, 20, stdin);
                 DestInvest[strcspn(DestInvest, "\n")] = '\0';
