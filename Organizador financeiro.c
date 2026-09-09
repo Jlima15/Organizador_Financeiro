@@ -3,26 +3,30 @@
 
 int main(){
     int QtdFixo, QtdVar, QtdInvest, Opcao;
-    float ValFixo,TotalFixo = 0, ValVar, TotalVar = 0, InicioInvest, AdcInvest, TotalInvest = 0, RendInvest = 0, ValRecebido, TotalRecebido = 0;
-    char DestFixo[20], DestVar[20], DestInvest[20];
+    float ValFixo,TotalFixo = 0, ValVar, TotalVar = 0, AdcInvest, TotalInvest = 0, ValRecebido, TotalRecebido = 0;
 
     do{
-    printf("//// Escolha uma opção \\\\\\\\  \n");
+    printf("\n//// Escolha uma alternativa \\\\\\\\  \n");
     printf("1-Adicionar valor Recebido \n");
     printf("2-Adicionar despesa fixa \n");
-    printf("3-Adicionar despesa variável \n");
+    printf("3-Adicionar despesa variavel \n");
     printf("4-Adicionar investimento \n");
     printf("5-Exibir relatorio \n");
     printf("6-Sair \n");
-    scanf(" %i", &Opcao);
     
+    if (scanf(" %d", &Opcao) != 1){
+    printf("Entrada inválida! Digite um número entre 1 e 6.\n\n");
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF); // descarta o resto da linha
+    continue; // volta pro topo do do-while sem passar pelo switch
+}
 
     switch (Opcao){
         case 1:
             printf("Digite o valor recebido: ");
             scanf("%f", &ValRecebido);
             TotalRecebido += ValRecebido;
-            printf("Valor recebido adicionado com sucesso!\n");
+            printf("Valor recebido adicionado com sucesso!\n\n");
             break;
 
         case 2:
@@ -31,28 +35,20 @@ int main(){
             for(int i = 0; i < QtdFixo; i++){   
                 printf("Digite o valor da despesa fixa %d: ", i + 1);
                 scanf("%f", &ValFixo);
-                printf("Descreva a despesa fixa %d: ", i + 1);
-                scanf(" ");          // consome o '\n' que ficou no teclado
-                fgets(DestFixo, 20, stdin);
-                DestFixo[strcspn(DestFixo, "\n")] = '\0';
                 TotalFixo += ValFixo;
             }
-            printf("Despesas fixas adicionadas com sucesso!\n");
+            printf("Despesas fixas adicionadas com sucesso!\n\n");
             break;
 
         case 3:
             printf("Digite a quantidade de despesas variaveis: ");
             scanf("%d", &QtdVar);           
             for(int i = 0; i < QtdVar; i++){
-                printf("Digite o valor da despesa variável %d: ", i + 1);
+                printf("Digite o valor da despesa variavel %d: ", i + 1);
                 scanf("%f", &ValVar);
-                printf("Descreva a despesa variavel %d: ", i + 1);
-                scanf(" ");
-                fgets(DestVar, 20, stdin);
-                DestVar[strcspn(DestVar, "\n")] = '\0';
                 TotalVar += ValVar;
             }
-            printf("Despesas variaveis adicionadas com sucesso!\n");
+            printf("Despesas variaveis adicionadas com sucesso!\n\n");
             break;
 
         case 4:
@@ -61,21 +57,19 @@ int main(){
             for(int i = 0; i < QtdInvest; i++){
                 printf("Digite o valor do investimento %d: ", i + 1);
                 scanf("%f", &AdcInvest);
-                printf("Descreva o investimento %d: ", i + 1);
-                scanf(" ");
-                fgets(DestInvest, 20, stdin);
-                DestInvest[strcspn(DestInvest, "\n")] = '\0';
+                
                 TotalInvest += AdcInvest;
             }
-            printf("Investimentos adicionados com sucesso!\n");
+            printf("Investimentos adicionados com sucesso!\n\n");
             break;
 
         case 5:
             printf("Relatório Financeiro:\n");
             printf("Total Recebido: %.2f\n", TotalRecebido);
             printf("Total Despesas Fixas: %.2f\n", TotalFixo);
-            printf("Total Despesas Variáveis: %.2f\n", TotalVar);
+            printf("Total Despesas Variaveis: %.2f\n", TotalVar);
             printf("Total Investimentos: %.2f\n", TotalInvest);
+            printf("Saldo Final: %.2f\n\n", TotalRecebido - TotalFixo - TotalVar - TotalInvest);
             
             break;  
 
@@ -84,9 +78,8 @@ int main(){
             break;
 
         default:
-            printf("Opção inválida! Por favor, escolha uma opção entre 1 e 6.\n");
+            printf("Alternativa invalida! Por favor, escolha uma opção entre 1 e 6.\n");
             break;
-
     }
    }  while(Opcao != 6);
 
